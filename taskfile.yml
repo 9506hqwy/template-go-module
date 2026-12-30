@@ -43,6 +43,7 @@ tasks:
 
   deps-update:
     cmds:
+      - go get -u tool
       - go get -t -u ./...
       - go mod tidy
 
