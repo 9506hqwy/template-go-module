@@ -41,6 +41,16 @@ tasks:
     cmds:
       - go test ./...
 
+  coverage-html:
+    cmds:
+      - go test -cover -coverprofile "${COVERAGE_BIN}" ./...
+      - mkdir -p artifacts
+      - go tool cover -html="${COVERAGE_BIN}" -o "artifacts/coverage.html"
+      - rm -rf "$(dirname "${COVERAGE_BIN}")"
+    env:
+      COVERAGE_BIN:
+        sh: echo "$(mktemp -d)/cover.out"
+
   deps-update:
     cmds:
       - go get -u tool
