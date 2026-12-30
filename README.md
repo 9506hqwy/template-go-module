@@ -79,6 +79,12 @@ Update dependency tools.
 go get -u tool
 ```
 
+Check dependencies vulnerables.
+
+```sh
+go tool govulncheck ./...
+```
+
 ### License Checking
 
 Check dependency licenses.

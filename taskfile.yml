@@ -46,6 +46,7 @@ tasks:
       - go get -u tool
       - go get -t -u ./...
       - go mod tidy
+      - go tool govulncheck ./...
 
   license-check:
     cmds:
